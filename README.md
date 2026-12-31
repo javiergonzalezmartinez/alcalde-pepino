@@ -2,6 +2,8 @@
 
 Juego de gestión para el navegador: cuatro años de alcalde en un pueblo de Toledo de 1.700 habitantes. Un presupuesto pequeño, una muralla que se cae a trozos, unas fiestas que hay que mantener y una calle, Pío XII, que se traga el asfalto cada primavera.
 
+![Portada del juego](capturas/portada.png)
+
 ![Una partida a medias](capturas/partida.png)
 
 **Jugar:** https://javiergonzalezmartinez.github.io/alcalde-pepino/
