@@ -296,12 +296,17 @@ const Motor = (() => {
     const estrellas = nota >= 68 ? 3 : nota >= 52 ? 2 : nota >= 38 ? 1 : 0;
     const reelegido = S.pop >= 50 && S.motivo !== 'quiebra';
 
+    // El titular no puede decir nada que el pueblo no esté viendo
+    const murBien = S.mur >= 55;
     let titular;
     if (S.motivo === 'quiebra') titular = 'Intervenido: Pepino cierra la legislatura con las cuentas en rojo';
-    else if (reelegido && soc === 'bien') titular = 'Pepino reelige a su alcalde con la muralla en pie y Pío XII arreglado';
+    else if (reelegido && soc === 'bien' && murBien) titular = 'Pepino reelige a su alcalde con la muralla en pie y Pío XII arreglado';
+    else if (reelegido && soc === 'bien') titular = 'Reelegido con Pío XII arreglado y la muralla aún a medias';
+    else if (reelegido && soc === 'mal' && murBien) titular = 'Reelegido por los pelos: la muralla aguanta, Pío XII no';
     else if (reelegido && soc === 'mal') titular = 'Reelegido por los pelos: el pueblo perdona, Pío XII no';
     else if (reelegido) titular = 'Pepino vuelve a confiar en su alcalde: cuatro años más';
-    else if (soc === 'bien') titular = 'Se va con la muralla en pie y los socavones tapados, pero sin los votos';
+    else if (soc === 'bien' && murBien) titular = 'Se va con la muralla en pie y los socavones tapados, pero sin los votos';
+    else if (soc === 'bien') titular = 'Se va con los socavones tapados y la muralla a trozos, y sin los votos';
     else titular = 'El alcalde no repite: cuatro años y los socavones de Pío XII siguen abiertos';
 
     const cambios = [
