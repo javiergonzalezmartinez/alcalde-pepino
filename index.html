@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Alcalde de Pepino</title>
+<meta name="description" content="Juego de gestión: cuatro años de alcalde en Pepino (Toledo). Presupuesto, fiestas, la muralla y los socavones de Pío XII. Ficción con cariño.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Alcalde de Pepino">
+<meta property="og:description" content="Cuatro años, un presupuesto y un pueblo que se conoce todos los chismes.">
+<meta property="og:url" content="https://javiergonzalezmartinez.github.io/alcalde-pepino/">
+<meta property="og:image" content="https://javiergonzalezmartinez.github.io/alcalde-pepino/capturas/portada.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#3a352e">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='9' fill='%233a352e'/%3E%3Cpath d='M12 31V15h16v16z' fill='%23f7f3e8'/%3E%3Cpath d='M9 15h22l-3-6H12z' fill='%23b5502f'/%3E%3Crect x='17' y='21' width='6' height='10' fill='%233a352e'/%3E%3Crect x='18' y='4' width='2' height='6' fill='%23dfa72c'/%3E%3Cpath d='M20 4h8l-3 3 3 3h-8z' fill='%23dfa72c'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500..800&family=Nunito+Sans:wght@400..800&display=swap">
+<link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+<div id="app">
+  <header id="marcador" hidden>
+    <div class="dato"><small>Caja</small><b id="v-caja">0 €</b><i class="barra"><i id="b-caja"></i></i></div>
+    <div class="dato"><small>Popularidad</small><b id="v-pop">0</b><i class="barra"><i id="b-pop"></i></i></div>
+    <div class="dato"><small>Servicios</small><b id="v-serv">0</b><i class="barra"><i id="b-serv"></i></i></div>
+    <div class="dato mes"><small id="v-ano">2027</small><b id="v-trim">T1</b><i class="barra"><i id="b-plazo"></i></i></div>
+  </header>
+
+  <div id="tira" hidden>
+    <div class="recurso"><small>Muralla</small><i class="barra"><i id="b-mur"></i></i><b id="v-mur">0</b></div>
+    <div class="recurso"><small>Socavones</small><i class="barra"><i id="b-soc"></i></i><b id="v-soc">0</b></div>
+    <div class="recurso"><small>Fiestas</small><i class="barra"><i id="b-fies"></i></i><b id="v-fies">0</b></div>
+  </div>
+
+  <main id="vista">
+    <canvas id="pueblo" tabindex="0" aria-label="Vista del pueblo: la muralla, la iglesia, la plaza, la calle Pío XII con sus socavones y el polígono."></canvas>
+    <div id="aviso" role="status" hidden></div>
+  </main>
+
+  <nav id="barra" hidden>
+    <button data-panel="despacho"><svg viewBox="0 0 24 24"><path d="M4 4h16v4H4zM4 10h10v10H4zM16 10h4v10h-4z"/></svg>Despacho<i id="n-medidas" class="globo" hidden></i></button>
+    <button data-panel="cuentas"><svg viewBox="0 0 24 24"><path d="M5 3h14v18l-7-4-7 4z"/></svg>Cuentas</button>
+    <button data-panel="diario"><svg viewBox="0 0 24 24"><path d="M4 3h13l3 3v15H4zM7 8h9v2H7zM7 12h9v2H7zM7 16h6v2H7z"/></svg>Diario</button>
+    <button id="paso" class="fuerte">Pasar trimestre<small id="v-prev"></small></button>
+  </nav>
+</div>
+
+<section id="hoja" hidden aria-label="Panel">
+  <div class="hoja-cab"><h2 id="h-tit"></h2><button id="h-x" aria-label="Cerrar panel"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></button></div>
+  <div id="h-cu"></div>
+</section>
+
+<div id="portada">
+  <div class="por-caja">
+    <canvas id="vineta" aria-hidden="true"></canvas>
+    <h1>Alcalde de <span>Pepino</span></h1>
+    <p class="por-sub">Cuatro años, un presupuesto pequeño y un pueblo donde todo se sabe. La muralla, las fiestas, el médico que viene dos días y los socavones de Pío XII.</p>
+    <div id="por-lista"></div>
+    <p class="pie-por">Pepino existe; esta legislatura no. Los vecinos, los concejales y las cuentas son inventados, y las cifras son de juego. Hecho con cariño desde Talavera.</p>
+  </div>
+</div>
+
+<div id="telon" hidden><div id="carta" role="dialog" aria-modal="true" aria-labelledby="c-tit"></div></div>
+<p id="tostada" role="status" aria-live="polite"></p>
+<noscript>Este juego necesita JavaScript. No hay nada que instalar: es una página.</noscript>
+
+<script src="js/datos.js"></script>
+<script src="js/motor.js"></script>
+<script src="js/dibujo.js"></script>
+<script src="js/escenas.js"></script>
+<script src="js/juego.js"></script>
+</body>
+</html>
